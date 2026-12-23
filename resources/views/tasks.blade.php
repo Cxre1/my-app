@@ -5,7 +5,26 @@
 </head>
                 <body>
                     <h1>Task Manager</h1>
-                    <form action="/tasks" method="POST">
+                <form action="/tasks" method="GET">
+
+    <input type="text" name="search"
+
+        placeholder="Search tasks"
+
+        value="{{ request('search') }}">
+        <select name="status">
+    <option value="">All Tasks</option>
+    <option value="1" @selected(request('status') === '1')>Completed</option>
+    <option value="0" @selected(request('status') === '0')>Pending</option>
+</select>
+
+<button type="submit">Search</button>
+<a href="/tasks">Reset</a>
+</form>
+
+<br>
+
+<form action="/tasks" method="POST">
     @csrf
 
     <input type="text" name="title" placeholder="Title" required>
@@ -54,13 +73,15 @@
 @endforeach
 </table>
 <div style="margin-top: 20px;">
-  @if ($tasks->currentPage() > 1)
-      <a href="?page={{ $tasks->currentPage() - 1 }}">Previous</a>
-    @endif
-     Page {{ $tasks->currentPage() }} of {{ $tasks->lastPage() }}
-     @if ($tasks->hasMorePages())
+        @if ($tasks->previousPageUrl())
+              <a href="?{{ http_build_query(request()->except('page') + ['page' => $tasks->currentPage() - 1]) }}">Previous</a>
+                @endif
 
-        <a href="?page={{ $tasks->currentPage() + 1 }}">Next</a>
+    Page {{ $tasks->currentPage() }} of {{ $tasks->lastPage() }}
+
+    @if ($tasks->hasMorePages())
+
+      <a href="?{{ http_build_query(request()->except('page') + ['page' => $tasks->currentPage() + 1]) }}">Next</a>
 
     @endif
 
