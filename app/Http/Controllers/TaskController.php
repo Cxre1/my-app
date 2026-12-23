@@ -7,12 +7,19 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    public function index()
-    {
-      $tasks = Task::orderBy('id')->paginate(10);
+   public function index(Request $request)
+{
+$tasks = Task::query()
+->when($request->filled('search'), fn ($q) =>
+$q->where('title', 'like', '%' . $request->search . '%'))
+->when($request->filled('status'), fn ($q) =>
+$q->where('is_completed', $request->status))
+->orderBy('id')
+->paginate(10)
+->withQueryString();
 
-        return view('tasks', compact('tasks'));
-    }
+return view('tasks', compact('tasks'));
+}
 
     public function store(Request $request)
     {
