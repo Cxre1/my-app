@@ -4,6 +4,14 @@
             <title>Task Manager</title>
 </head>
                 <body>
+                    <p>Welcome, {{ auth()->user()->name }}</p>
+
+<form method="POST" action="/logout">
+    @csrf
+    <button type="submit">Logout</button>
+</form>
+
+
                     <h1>Task Manager</h1>
                 <form action="/tasks" method="GET">
 
