@@ -26,3 +26,4 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     RUN printf '<Directory /var/www/html/public>\nAllowOverride All\nRequire all granted\n</Directory>\n' \
     > /etc/apache2/conf-available/laravel.conf \
     && a2enconf laravel
+    CMD ["sh", "-c", "touch database/database.sqlite && chown -R www-data:www-data database && php artisan migrate --force && exec apache2-foreground"]
